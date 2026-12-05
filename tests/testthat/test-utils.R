@@ -80,3 +80,31 @@ test_that("getDataInShape", {
 })
 
 
+test_that("svdEigen handles all uFlag and vFlag combinations", {
+  set.seed(443)
+  for (dims in list(c(6L, 4L), c(4L, 6L))) {
+    mat <- matrix(rnorm(dims[1] * dims[2]), nrow = dims[1], ncol = dims[2])
+    ref <- svd(mat)
+
+    res_uv <- svdEigen(mat, uFlag = TRUE, vFlag = TRUE)
+    expect_equal(res_uv$d, ref$d, tolerance = 1e-10)
+    expect_equal(res_uv$u %*% diag(res_uv$d) %*% t(res_uv$v), mat, tolerance = 1e-10)
+
+    res_u <- svdEigen(mat, uFlag = TRUE, vFlag = FALSE)
+    expect_equal(res_u$d, ref$d, tolerance = 1e-10)
+    expect_null(res_u$v)
+    expect_equal(dim(res_u$u), dim(ref$u))
+
+    res_v <- svdEigen(mat, uFlag = FALSE, vFlag = TRUE)
+    expect_equal(res_v$d, ref$d, tolerance = 1e-10)
+    expect_null(res_v$u)
+    expect_equal(dim(res_v$v), dim(ref$v))
+
+    res_none <- svdEigen(mat, uFlag = FALSE, vFlag = FALSE)
+    expect_equal(res_none$d, ref$d, tolerance = 1e-10)
+    expect_null(res_none$u)
+    expect_null(res_none$v)
+  }
+})
+
+

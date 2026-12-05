@@ -1,4 +1,6 @@
-# folda (development version)
+# folda 0.2.1
+
+* Fixed `-Wdeprecated-declarations` warning in `src/svdEigen.cpp` under Eigen 5 (`RcppEigen >= 0.5.0`) by specifying `Eigen::BDCSVD` computation options via the class template parameter while preserving compatibility with Eigen 3.4.
 
 # folda 0.2.0
 
